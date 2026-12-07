@@ -8,3 +8,5 @@ src-tauri/icons/
 *.md
 *.yaml
 *.yml
+docs/jewel-thief-*.md
+docs/PLAN.md
