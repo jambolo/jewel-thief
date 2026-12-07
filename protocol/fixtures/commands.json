@@ -1,0 +1,13 @@
+[
+  { "name": "new_game", "args": [], "result": "snapshot-playing.json" },
+  { "name": "resume_game", "args": [], "result": "snapshot-job-complete.json" },
+  { "name": "swap", "args": ["a", "b"], "result": "swap-result.json" },
+  { "name": "tip_off", "args": [], "result": "tip-off-result.json" },
+  { "name": "idle_hint", "args": [], "result": "hint.json" },
+  { "name": "next_job", "args": [], "result": "snapshot-playing.json" },
+  { "name": "snapshot", "args": [], "result": "snapshot-game-over.json" },
+  { "name": "high_scores", "args": [], "result": "scores.json" },
+  { "name": "get_settings", "args": [], "result": "settings.json" },
+  { "name": "set_settings", "args": ["settings"], "result": "settings.json" },
+  { "name": "record_play_time", "args": ["seconds"], "result": "snapshot-game-over.json" }
+]

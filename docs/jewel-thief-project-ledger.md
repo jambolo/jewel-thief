@@ -5,7 +5,7 @@
 - artifacts-dir: docs
 - project-plan: docs/PLAN.md
 - develop-branch: develop
-- current-milestone: 3
+- current-milestone: 4
 - plan-revision: 2 (2026-12-06, before any milestone started)
 - dod-file: docs/PLAN.md — pass this path to every `dod-run.sh --file` (not `docs/jewel-thief-project-plan.md`)
 - open-rule-questions: Q1–Q20, all unresolved; interim choices in docs/PLAN.md "Open rule questions". Resolve only between milestones; a change after Milestone 2 merges reopens the core rules, tests and the pinned `--tuning` DoD line.
@@ -15,7 +15,7 @@
 |--:|------|---------|--------|--------------|-------|
 | 1 | Core board engine | done | milestone/1-core-board | 6706efc | archive/jewel-thief-m1; rev 2: phase and seed in state; one `clear` per match group |
 | 2 | Specials, scoring and jobs | done | milestone/2-specials-scoring | 2429937 | archive/jewel-thief-m2; rev 2: per-match-group scoring; interim rule choices; `jobComplete` phase; DoD adds `--tuning` |
-| 3 | Shell protocol and persistence | pending | | | rev 2: `protocol/fixtures/`; game-over lifecycle and `highScoreRank`; `.prettierignore`; DoD adds format, fixtures, case-insensitive greet check |
+| 3 | Shell protocol and persistence | done | milestone/3-shell-protocol | a5314a1 | archive/jewel-thief-m3; rev 2: `protocol/fixtures/`; game-over lifecycle and `highScoreRank`; `.prettierignore`; DoD adds format, fixtures, case-insensitive greet check |
 | 4 | Playable board UI | pending | | | rev 2: idle tip-off 16 s; resume in any phase; tests mocked from fixtures |
 | 5 | Screens, narration and records | pending | | | rev 2: DoD adds narration-files check; high-score highlight by `highScoreRank` |
 
@@ -33,3 +33,9 @@
 2 | phase 2 done | decomposer: 99444 tokens, 18 tool uses, 324.7 s (4 steps, commit 6658207); supervisor: 40381 tokens, 20 tool uses, 277.6 s (4/4 steps merged, p2-02 1 retry after an in-flight step-spec correction, phase DoD 10/10)
 2 | evaluated | milestone DoD PASS 7/7; milestone ledger Phases 1–2 complete, all 13 steps done; its current-phase reads 3 (not `done`) though the roadmap has 2 phases
 2 | merged | squash 2429937 on develop; branch deleted; tag archive/jewel-thief-m2
+3 | planned | planner: 96238 tokens, 20 tool uses, 439.0 s; 2 phases, commit 51429a4
+3 | phase 1 done | decomposer: 88486 tokens, 23 tool uses, 336.4 s (5 steps, commit e682383); supervisor: 47381 tokens, 21 tool uses, 489.4 s (5/5 steps merged, no retries, phase DoD 14/14)
+3 | escalated | phase 2 supervisor returned needs-human for the phase manual item `app launches`; user confirmed 2026-12-06 (window opens, new_game returns a snapshot, resume_game after relaunch returns the same seed and board)
+3 | phase 2 done | decomposer: 63323 tokens, 13 tool uses, 191.7 s (4 steps, commit 4319d8d); supervisor: 43787 tokens, 17 tool uses, 297.9 s (4/4 steps merged, no retries, phase DoD 14/14 automated) + 28269 tokens, 3 tool uses, 20.7 s (recorded the manual confirmation, closed the phase)
+3 | evaluated | milestone DoD PASS 9/9 (run at ee25bbe; only the milestone ledger changed after); milestone ledger current-phase done
+3 | merged | squash a5314a1 on develop; branch deleted; tag archive/jewel-thief-m3

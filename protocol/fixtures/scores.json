@@ -1,0 +1,17 @@
+[
+  {
+    "take": 9000,
+    "jobsCompleted": 5,
+    "date": "2026-12-06T12:00:00Z"
+  },
+  {
+    "take": 4200,
+    "jobsCompleted": 2,
+    "date": "2026-12-06T12:00:00Z"
+  },
+  {
+    "take": 800,
+    "jobsCompleted": 1,
+    "date": "2026-12-06T12:00:00Z"
+  }
+]
