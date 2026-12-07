@@ -1,15 +1,16 @@
 //! Match detection types and run/group detection.
 
-use crate::board::{Board, COLS, Cell, Color, ROWS, Stone};
+use crate::board::{Board, COLS, Cell, Color, ROWS};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MatchGroup {
     pub color: Color,
     pub cells: Vec<Cell>,
+    pub runs: Vec<Vec<Cell>>,
 }
 
 fn color_at(board: &Board, col: usize, row: usize) -> Option<Color> {
-    board.get(Cell::new(col as u8, row as u8)).map(|s: Stone| s.color)
+    board.get(Cell::new(col as u8, row as u8)).and_then(|s| s.color())
 }
 
 /// Scans one line of `len` cells; `at(i)` gives the color at position `i`. Calls `emit(start, end)` (end exclusive)
@@ -52,15 +53,17 @@ pub fn find_runs(board: &Board) -> Vec<Vec<Cell>> {
 pub fn match_groups(board: &Board) -> Vec<MatchGroup> {
     let mut groups: Vec<MatchGroup> = Vec::new();
     for run in find_runs(board) {
-        let Some(color) = run.first().and_then(|c| board.get(*c)).map(|s| s.color) else {
+        let Some(color) = run.first().and_then(|c| board.get(*c)).and_then(|s| s.color()) else {
             continue;
         };
-        let mut merged = run;
+        let mut merged = run.clone();
+        let mut merged_runs: Vec<Vec<Cell>> = Vec::new();
         let mut i = 0;
         while i < groups.len() {
             if groups[i].color == color && groups[i].cells.iter().any(|c| merged.contains(c)) {
                 let g = groups.remove(i);
                 merged.extend(g.cells);
+                merged_runs.extend(g.runs);
                 i = 0;
             } else {
                 i += 1;
@@ -68,7 +71,15 @@ pub fn match_groups(board: &Board) -> Vec<MatchGroup> {
         }
         merged.sort();
         merged.dedup();
-        groups.push(MatchGroup { color, cells: merged });
+        merged_runs.push(run);
+        let all = find_runs(board);
+        merged_runs.sort_by_key(|r| all.iter().position(|x| x == r));
+        merged_runs.dedup();
+        groups.push(MatchGroup {
+            color,
+            cells: merged,
+            runs: merged_runs,
+        });
     }
     groups.sort_by_key(|g| g.cells.first().copied());
     groups
@@ -95,6 +106,7 @@ pub fn has_runs(board: &Board) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::board::Stone;
 
     fn base() -> Board {
         let mut colors = [[Color::Ruby; COLS]; ROWS];
@@ -188,5 +200,32 @@ mod tests {
         b.set(Cell::new(2, 4), None);
         assert!(find_runs(&b).is_empty());
         assert!(!has_runs(&b));
+    }
+
+    #[test]
+    fn l_shape_runs_listed() {
+        let mut b = base();
+        paint(&mut b, &[(0, 7), (1, 7), (2, 7), (0, 5), (0, 6)]);
+        let g = match_groups(&b);
+        assert_eq!(
+            g[0].runs,
+            vec![cells(&[(0, 7), (1, 7), (2, 7)]), cells(&[(0, 5), (0, 6), (0, 7)])]
+        );
+    }
+
+    #[test]
+    fn master_key_breaks_run() {
+        let mut b = base();
+        paint(&mut b, &[(0, 4), (1, 4), (3, 4), (4, 4)]);
+        b.set(Cell::new(2, 4), Some(Stone::MasterKey));
+        assert!(find_runs(&b).is_empty());
+    }
+
+    #[test]
+    fn charged_matches_like_plain() {
+        let mut b = base();
+        paint(&mut b, &[(1, 4), (2, 4), (3, 4)]);
+        b.set(Cell::new(2, 4), Some(Stone::charged(Color::Diamond)));
+        assert_eq!(find_runs(&b), vec![cells(&[(1, 4), (2, 4), (3, 4)])]);
     }
 }

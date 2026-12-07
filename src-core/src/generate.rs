@@ -5,7 +5,7 @@ use crate::moves::find_legal_move;
 use crate::rng::GameRng;
 
 fn color_at(board: &Board, col: u8, row: u8) -> Option<Color> {
-    board.get(Cell::new(col, row)).map(|s| s.color)
+    board.get(Cell::new(col, row)).and_then(|s| s.color())
 }
 
 fn would_run(board: &Board, col: u8, row: u8, c: Color) -> bool {

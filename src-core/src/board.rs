@@ -34,20 +34,78 @@ impl Color {
 #[serde(rename_all = "camelCase")]
 pub enum StoneKind {
     Plain,
+    Charged,
+    MasterKey,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub struct Stone {
-    pub color: Color,
-    pub kind: StoneKind,
+#[serde(into = "StoneRepr", try_from = "StoneRepr")]
+pub enum Stone {
+    Plain(Color),
+    Charged(Color),
+    MasterKey,
+}
+
+#[derive(Clone, Copy, Serialize, Deserialize)]
+struct StoneRepr {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    color: Option<Color>,
+    kind: StoneKind,
+}
+
+impl From<Stone> for StoneRepr {
+    fn from(stone: Stone) -> StoneRepr {
+        StoneRepr {
+            color: stone.color(),
+            kind: stone.kind(),
+        }
+    }
+}
+
+impl TryFrom<StoneRepr> for Stone {
+    type Error = &'static str;
+
+    fn try_from(repr: StoneRepr) -> Result<Stone, Self::Error> {
+        match (repr.kind, repr.color) {
+            (StoneKind::Plain, Some(c)) => Ok(Stone::Plain(c)),
+            (StoneKind::Charged, Some(c)) => Ok(Stone::Charged(c)),
+            (StoneKind::MasterKey, None) => Ok(Stone::MasterKey),
+            (StoneKind::MasterKey, Some(_)) => Err("master key must not have a color"),
+            (_, None) => Err("stone requires a color"),
+        }
+    }
 }
 
 impl Stone {
     pub fn plain(color: Color) -> Stone {
-        Stone {
-            color,
-            kind: StoneKind::Plain,
+        Stone::Plain(color)
+    }
+
+    pub fn charged(color: Color) -> Stone {
+        Stone::Charged(color)
+    }
+
+    pub fn color(&self) -> Option<Color> {
+        match self {
+            Stone::Plain(c) | Stone::Charged(c) => Some(*c),
+            Stone::MasterKey => None,
         }
+    }
+
+    pub fn kind(&self) -> StoneKind {
+        match self {
+            Stone::Plain(_) => StoneKind::Plain,
+            Stone::Charged(_) => StoneKind::Charged,
+            Stone::MasterKey => StoneKind::MasterKey,
+        }
+    }
+
+    pub fn is_charged(&self) -> bool {
+        matches!(self, Stone::Charged(_))
+    }
+
+    pub fn is_master_key(&self) -> bool {
+        matches!(self, Stone::MasterKey)
     }
 }
 
@@ -191,6 +249,18 @@ mod tests {
             serde_json::to_string(&Stone::plain(Color::Ruby)).unwrap(),
             r#"{"color":"ruby","kind":"plain"}"#
         );
+        let stones = [
+            (Stone::plain(Color::Ruby), r#"{"color":"ruby","kind":"plain"}"#),
+            (Stone::charged(Color::Ruby), r#"{"color":"ruby","kind":"charged"}"#),
+            (Stone::MasterKey, r#"{"kind":"masterKey"}"#),
+        ];
+        for (stone, expected) in stones {
+            let json = serde_json::to_string(&stone).unwrap();
+            assert_eq!(json, expected);
+            assert_eq!(serde_json::from_str::<Stone>(&json).unwrap(), stone);
+        }
+        assert!(serde_json::from_str::<Stone>(r#"{"kind":"plain"}"#).is_err());
+        assert!(serde_json::from_str::<Stone>(r#"{"color":"ruby","kind":"masterKey"}"#).is_err());
         let mut b = Board::from_colors([[Color::Emerald; COLS]; ROWS]);
         b.set(Cell::new(2, 2), None);
         let json = serde_json::to_string(&b).unwrap();

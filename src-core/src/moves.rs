@@ -15,7 +15,7 @@ fn line_len(board: &Board, cell: Cell, color: Color, dc: i16, dr: i16) -> usize 
                 break;
             };
             match board.get(Cell::new(cc, rr)) {
-                Some(s) if s.color == color => total += 1,
+                Some(s) if s.color() == Some(color) => total += 1,
                 _ => break,
             }
         }
@@ -25,10 +25,10 @@ fn line_len(board: &Board, cell: Cell, color: Color, dc: i16, dr: i16) -> usize 
 
 /// True when the stone at `cell` is part of a run of at least three same-color stones.
 fn run_through(board: &Board, cell: Cell) -> bool {
-    let Some(stone) = board.get(cell) else {
+    let Some(color) = board.get(cell).and_then(|s| s.color()) else {
         return false;
     };
-    line_len(board, cell, stone.color, 1, 0) >= 3 || line_len(board, cell, stone.color, 0, 1) >= 3
+    line_len(board, cell, color, 1, 0) >= 3 || line_len(board, cell, color, 0, 1) >= 3
 }
 
 /// A swap is legal when both cells are in bounds, adjacent, occupied, and the swap creates a run.
@@ -38,6 +38,9 @@ pub fn is_legal_swap(board: &Board, a: Cell, b: Cell) -> bool {
     }
     if board.get(a).is_none() || board.get(b).is_none() {
         return false;
+    }
+    if board.get(a).is_some_and(|s| s.is_master_key()) || board.get(b).is_some_and(|s| s.is_master_key()) {
+        return true;
     }
     let mut copy = *board;
     copy.swap(a, b);
@@ -173,5 +176,34 @@ mod tests {
         b.set(c(2, 0), None);
         assert!(!is_legal_swap(&b, c(2, 0), c(3, 0)));
         assert!(!is_legal_swap(&b, c(3, 0), c(2, 0)));
+    }
+
+    fn with_key(col: u8, row: u8) -> Board {
+        let mut b = base();
+        b.set(c(col, row), Some(Stone::MasterKey));
+        b
+    }
+
+    #[test]
+    fn rule_r05_key_breaks_runs() {
+        let mut b = with_diamonds(&[(0, 0), (1, 0), (3, 0), (4, 0)]);
+        b.set(c(2, 0), Some(Stone::MasterKey));
+        assert!(!crate::matching::has_runs(&b));
+        assert!(crate::matching::find_runs(&b).is_empty());
+    }
+
+    #[test]
+    fn rule_r05_key_swaps_always_legal() {
+        let b = with_key(3, 3);
+        for n in [c(3, 2), c(3, 4), c(2, 3), c(4, 3)] {
+            assert!(is_legal_swap(&b, c(3, 3), n));
+            assert!(is_legal_swap(&b, n, c(3, 3)));
+        }
+    }
+
+    #[test]
+    fn rule_r05_key_on_board_gives_legal_move() {
+        let b = with_key(3, 3);
+        assert_eq!(find_legal_move(&b), Some((c(3, 2), c(3, 3))));
     }
 }

@@ -15,13 +15,16 @@ pub mod moves;
 pub mod resolve;
 pub mod rng;
 pub mod script;
+pub mod specials;
+pub mod tuning;
 
 pub use board::{Board, COLS, Cell, Color, ROWS, Stone, StoneKind};
-pub use game::{Counters, GameState, Phase, Snapshot, SwapError};
+pub use game::{ActionError, GameState, Phase, Snapshot, Stats, SwapError, TipOff};
 pub use matching::MatchGroup;
-pub use resolve::{NoHooks, ResolveHooks};
+pub use resolve::{NoHooks, ResolveHooks, Totals};
 pub use rng::GameRng;
-pub use script::{FallMove, MoveScript, ReplayError, Step, Wave};
+pub use script::{ClearCause, FallMove, MoveScript, ReplayError, Step, Wave};
+pub use tuning::Tuning;
 
 /// Build the greeting shown by the sample UI.
 pub fn greeting(name: &str) -> String {

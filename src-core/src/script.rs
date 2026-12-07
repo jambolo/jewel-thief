@@ -10,14 +10,56 @@ pub struct FallMove {
     pub to: Cell,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ClearCause {
+    Match,
+    Blast,
+    Unlock,
+    Keys,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum Step {
-    Swap { a: Cell, b: Cell },
-    Revert { a: Cell, b: Cell },
-    Clear { cells: Vec<Cell> },
-    Fall { moves: Vec<FallMove> },
-    Spawn { cells: Vec<Cell>, colors: Vec<Color> },
+    Swap {
+        a: Cell,
+        b: Cell,
+    },
+    Revert {
+        a: Cell,
+        b: Cell,
+    },
+    Clear {
+        cause: ClearCause,
+        cells: Vec<Cell>,
+    },
+    Detonate {
+        cell: Cell,
+    },
+    Unlock {
+        cell: Cell,
+        color: Color,
+    },
+    Create {
+        cell: Cell,
+        special: Stone,
+    },
+    Fall {
+        moves: Vec<FallMove>,
+    },
+    Spawn {
+        cells: Vec<Cell>,
+        colors: Vec<Color>,
+    },
+    Score {
+        raw: u64,
+        gain: u64,
+        take: u64,
+        haul: u64,
+        chain: u32,
+    },
+    JobComplete,
     GameOver,
 }
 
@@ -42,6 +84,7 @@ pub enum ReplayError {
     FallFromEmpty(Cell),
     FallOntoOccupied(Cell),
     SpawnOntoOccupied(Cell),
+    CreateOntoOccupied(Cell),
     SpawnLengthMismatch,
 }
 
@@ -53,6 +96,7 @@ impl std::fmt::Display for ReplayError {
             ReplayError::FallFromEmpty(c) => write!(f, "fall from empty cell ({}, {})", c.col, c.row),
             ReplayError::FallOntoOccupied(c) => write!(f, "fall onto occupied cell ({}, {})", c.col, c.row),
             ReplayError::SpawnOntoOccupied(c) => write!(f, "spawn onto occupied cell ({}, {})", c.col, c.row),
+            ReplayError::CreateOntoOccupied(c) => write!(f, "create onto occupied cell ({}, {})", c.col, c.row),
             ReplayError::SpawnLengthMismatch => write!(f, "spawn cells and colors differ in length"),
         }
     }
@@ -92,7 +136,7 @@ fn apply_step(board: &mut Board, step: &Step) -> Result<(), ReplayError> {
             check_bounds(*b)?;
             board.swap(*a, *b);
         }
-        Step::Clear { cells } => {
+        Step::Clear { cells, .. } => {
             for &cell in cells {
                 check_bounds(cell)?;
                 if board.get(cell).is_none() {
@@ -100,6 +144,14 @@ fn apply_step(board: &mut Board, step: &Step) -> Result<(), ReplayError> {
                 }
                 board.set(cell, None);
             }
+        }
+        Step::Detonate { cell } | Step::Unlock { cell, .. } => check_bounds(*cell)?,
+        Step::Create { cell, special } => {
+            check_bounds(*cell)?;
+            if board.get(*cell).is_some() {
+                return Err(ReplayError::CreateOntoOccupied(*cell));
+            }
+            board.set(*cell, Some(*special));
         }
         Step::Fall { moves } => {
             for m in moves {
@@ -127,7 +179,7 @@ fn apply_step(board: &mut Board, step: &Step) -> Result<(), ReplayError> {
                 board.set(cell, Some(Stone::plain(color)));
             }
         }
-        Step::GameOver => {}
+        Step::Score { .. } | Step::JobComplete | Step::GameOver => {}
     }
     Ok(())
 }
@@ -135,7 +187,7 @@ fn apply_step(board: &mut Board, step: &Step) -> Result<(), ReplayError> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::game::{Counters, Phase};
+    use crate::game::GameState;
 
     #[test]
     fn game_over_json() {
@@ -169,12 +221,7 @@ mod tests {
             lead,
             waves,
             tail: vec![],
-            snapshot: Snapshot {
-                board: Board::empty(),
-                phase: Phase::Playing,
-                seed: 0,
-                counters: Counters::default(),
-            },
+            snapshot: GameState::with_board(0, Board::empty(), 1).snapshot(),
         }
     }
 
@@ -217,7 +264,10 @@ mod tests {
             vec![Wave {
                 chain: 1,
                 steps: vec![
-                    Step::Clear { cells: clear },
+                    Step::Clear {
+                        cause: ClearCause::Match,
+                        cells: clear,
+                    },
                     Step::Fall { moves },
                     Step::Spawn {
                         cells: spawn_cells,
@@ -252,6 +302,7 @@ mod tests {
             vec![Wave {
                 chain: 1,
                 steps: vec![Step::Clear {
+                    cause: ClearCause::Match,
                     cells: vec![Cell::new(0, 0)],
                 }],
             }],
@@ -299,5 +350,94 @@ mod tests {
             replay(&Board::from_colors(grid()), &sc),
             Err(ReplayError::OutOfBounds(Cell::new(8, 0)))
         );
+    }
+
+    fn json(s: &Step) -> String {
+        serde_json::to_string(s).unwrap()
+    }
+
+    #[test]
+    fn new_step_json() {
+        let c = Cell::new(1, 2);
+        assert_eq!(
+            json(&Step::Clear {
+                cause: ClearCause::Match,
+                cells: vec![Cell::new(0, 7)]
+            }),
+            r#"{"kind":"clear","cause":"match","cells":[{"col":0,"row":7}]}"#
+        );
+        assert_eq!(json(&Step::JobComplete), r#"{"kind":"jobComplete"}"#);
+        assert_eq!(
+            json(&Step::Detonate { cell: c }),
+            r#"{"kind":"detonate","cell":{"col":1,"row":2}}"#
+        );
+        assert_eq!(
+            json(&Step::Unlock {
+                cell: c,
+                color: Color::Ruby
+            }),
+            r#"{"kind":"unlock","cell":{"col":1,"row":2},"color":"ruby"}"#
+        );
+        assert_eq!(
+            json(&Step::Score {
+                raw: 130,
+                gain: 130,
+                take: 130,
+                haul: 130,
+                chain: 1
+            }),
+            r#"{"kind":"score","raw":130,"gain":130,"take":130,"haul":130,"chain":1}"#
+        );
+        assert_eq!(
+            json(&Step::Create {
+                cell: c,
+                special: Stone::plain(Color::Ruby)
+            }),
+            r#"{"kind":"create","cell":{"col":1,"row":2},"special":{"color":"ruby","kind":"plain"}}"#
+        );
+    }
+
+    #[test]
+    fn clear_cause_round_trip() {
+        for cause in [ClearCause::Match, ClearCause::Blast, ClearCause::Unlock, ClearCause::Keys] {
+            let back: ClearCause = serde_json::from_str(&serde_json::to_string(&cause).unwrap()).unwrap();
+            assert_eq!(cause, back);
+        }
+    }
+
+    #[test]
+    fn replay_create() {
+        let c = Cell::new(1, 2);
+        let stone = Stone::plain(Color::Ruby);
+        let sc = script(vec![Step::Create { cell: c, special: stone }], vec![]);
+        let got = replay(&Board::empty(), &sc).unwrap();
+        assert_eq!(got.get(c), Some(stone));
+        let before = Board::from_colors(grid());
+        assert_eq!(replay(&before, &sc), Err(ReplayError::CreateOntoOccupied(c)));
+    }
+
+    #[test]
+    fn replay_markers_are_noops() {
+        let before = Board::from_colors(grid());
+        let c = Cell::new(1, 2);
+        let sc = script(
+            vec![
+                Step::Detonate { cell: c },
+                Step::Unlock {
+                    cell: c,
+                    color: Color::Ruby,
+                },
+                Step::Score {
+                    raw: 1,
+                    gain: 1,
+                    take: 1,
+                    haul: 1,
+                    chain: 1,
+                },
+                Step::JobComplete,
+            ],
+            vec![],
+        );
+        assert_eq!(replay(&before, &sc).unwrap(), before);
     }
 }

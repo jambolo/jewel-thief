@@ -5,7 +5,7 @@
 - artifacts-dir: docs
 - project-plan: docs/PLAN.md
 - develop-branch: develop
-- current-milestone: 2
+- current-milestone: 3
 - plan-revision: 2 (2026-12-06, before any milestone started)
 - dod-file: docs/PLAN.md — pass this path to every `dod-run.sh --file` (not `docs/jewel-thief-project-plan.md`)
 - open-rule-questions: Q1–Q20, all unresolved; interim choices in docs/PLAN.md "Open rule questions". Resolve only between milestones; a change after Milestone 2 merges reopens the core rules, tests and the pinned `--tuning` DoD line.
@@ -14,7 +14,7 @@
 | # | Name | Status  | Branch | Merge commit | Notes |
 |--:|------|---------|--------|--------------|-------|
 | 1 | Core board engine | done | milestone/1-core-board | 6706efc | archive/jewel-thief-m1; rev 2: phase and seed in state; one `clear` per match group |
-| 2 | Specials, scoring and jobs | pending | | | rev 2: per-match-group scoring; interim rule choices; `jobComplete` phase; DoD adds `--tuning` |
+| 2 | Specials, scoring and jobs | done | milestone/2-specials-scoring | 2429937 | archive/jewel-thief-m2; rev 2: per-match-group scoring; interim rule choices; `jobComplete` phase; DoD adds `--tuning` |
 | 3 | Shell protocol and persistence | pending | | | rev 2: `protocol/fixtures/`; game-over lifecycle and `highScoreRank`; `.prettierignore`; DoD adds format, fixtures, case-insensitive greet check |
 | 4 | Playable board UI | pending | | | rev 2: idle tip-off 16 s; resume in any phase; tests mocked from fixtures |
 | 5 | Screens, narration and records | pending | | | rev 2: DoD adds narration-files check; high-score highlight by `highScoreRank` |
@@ -28,3 +28,8 @@
 1 | phase 1 done | decomposer: 77920 tokens, 21 tool uses, 370.1 s (8 steps, commit 06bf8e6); supervisor: 45753 tokens, 27 tool uses, 295.5 s (8/8 steps merged, no revisions, phase DoD 10/10)
 1 | evaluated | milestone DoD PASS 6/6; milestone ledger current-phase done
 1 | merged | squash 6706efc on develop; branch deleted; tag archive/jewel-thief-m1
+2 | planned | planner: 89034 tokens, 20 tool uses, 391.6 s; 2 phases, commit 700d258
+2 | phase 1 done | decomposer: 148274 tokens, 26 tool uses, 639.8 s (9 steps, commit 52cfa53); supervisor: 55517 tokens, 30 tool uses, 313.4 s (9/9 steps merged, p1-03 1 retry after an in-flight acceptance-grep correction, phase DoD 7/7)
+2 | phase 2 done | decomposer: 99444 tokens, 18 tool uses, 324.7 s (4 steps, commit 6658207); supervisor: 40381 tokens, 20 tool uses, 277.6 s (4/4 steps merged, p2-02 1 retry after an in-flight step-spec correction, phase DoD 10/10)
+2 | evaluated | milestone DoD PASS 7/7; milestone ledger Phases 1–2 complete, all 13 steps done; its current-phase reads 3 (not `done`) though the roadmap has 2 phases
+2 | merged | squash 2429937 on develop; branch deleted; tag archive/jewel-thief-m2
