@@ -1,0 +1,19 @@
+.jt-no-way-in .jt-stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--jt-space-2) var(--jt-space-8);
+  margin: 0;
+}
+
+.jt-no-way-in .jt-stats > div {
+  display: contents;
+}
+
+.jt-no-way-in .jt-stats dt {
+  text-align: start;
+}
+
+.jt-no-way-in .jt-stats dd {
+  margin: 0;
+  text-align: end;
+}

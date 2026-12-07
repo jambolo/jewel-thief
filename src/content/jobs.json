@@ -1,0 +1,56 @@
+{
+  "jobs": [
+    {
+      "job": 1,
+      "title": "The Lindqvist townhouse",
+      "intro": "A smart-home hub that locks the doors at ten. It forgets to lock the pantry window."
+    },
+    {
+      "job": 2,
+      "title": "The Moreau gallery loft",
+      "intro": "A biometric safe behind a Basquiat. It wants my thumb. I brought patience instead."
+    },
+    {
+      "job": 3,
+      "title": "The Hargreave estate",
+      "intro": "Twelve cameras, two dogs, and a wine cellar insured for more than the house."
+    },
+    {
+      "job": 4,
+      "title": "The Varga penthouse",
+      "intro": "Forty floors up, with a laser grid across the hallway. Nobody dusts a laser."
+    },
+    {
+      "job": 5,
+      "title": "The Aldous-Kerr vineyard",
+      "intro": "Rows of vines, a sleepy guard, and a tasting room with a very expensive lock."
+    },
+    {
+      "job": 6,
+      "title": "The Nakamura ski chalet",
+      "intro": "Snow covers my footprints. The owner is in the hot tub, deep in a phone call."
+    },
+    { "job": 7, "title": "A penthouse with a panic room", "intro": "Nobody up here panics." },
+    {
+      "job": 8,
+      "title": "The Ostrander private island",
+      "intro": "One dock, one boat, and a camera in every palm tree. I count the palms."
+    },
+    {
+      "job": 9,
+      "title": "The Bellamy museum annex",
+      "intro": "A pressure floor and a motion sensor. I have all night and soft shoes."
+    },
+    {
+      "job": 10,
+      "title": "The Castellane villa",
+      "intro": "The security code is the owner's birthday. He told the whole yacht club."
+    },
+    {
+      "job": 11,
+      "title": "The Thorsen clifftop retreat",
+      "intro": "A glass house on a cliff. Everyone can see in. Nobody is looking."
+    },
+    { "job": 12, "title": "Superyacht, international waters", "intro": "No police. No witnesses. No hurry." }
+  ]
+}

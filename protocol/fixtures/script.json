@@ -1,0 +1,434 @@
+{
+  "lead": [
+    {
+      "kind": "swap",
+      "a": {
+        "col": 2,
+        "row": 3
+      },
+      "b": {
+        "col": 3,
+        "row": 3
+      }
+    },
+    {
+      "kind": "revert",
+      "a": {
+        "col": 2,
+        "row": 3
+      },
+      "b": {
+        "col": 3,
+        "row": 3
+      }
+    }
+  ],
+  "waves": [
+    {
+      "chain": 1,
+      "steps": [
+        {
+          "kind": "clear",
+          "cause": "match",
+          "cells": [
+            {
+              "col": 2,
+              "row": 3
+            },
+            {
+              "col": 3,
+              "row": 3
+            },
+            {
+              "col": 4,
+              "row": 3
+            }
+          ]
+        },
+        {
+          "kind": "detonate",
+          "cell": {
+            "col": 0,
+            "row": 0
+          }
+        },
+        {
+          "kind": "unlock",
+          "cell": {
+            "col": 1,
+            "row": 0
+          },
+          "color": "sapphire"
+        },
+        {
+          "kind": "create",
+          "cell": {
+            "col": 4,
+            "row": 3
+          },
+          "special": {
+            "color": "emerald",
+            "kind": "charged"
+          }
+        },
+        {
+          "kind": "fall",
+          "moves": [
+            {
+              "from": {
+                "col": 4,
+                "row": 2
+              },
+              "to": {
+                "col": 4,
+                "row": 3
+              }
+            }
+          ]
+        },
+        {
+          "kind": "spawn",
+          "cells": [
+            {
+              "col": 4,
+              "row": 0
+            }
+          ],
+          "colors": ["topaz"]
+        },
+        {
+          "kind": "score",
+          "raw": 300,
+          "gain": 300,
+          "take": 4200,
+          "haul": 1500,
+          "chain": 1
+        }
+      ]
+    },
+    {
+      "chain": 2,
+      "steps": [
+        {
+          "kind": "clear",
+          "cause": "keys",
+          "cells": [
+            {
+              "col": 5,
+              "row": 5
+            }
+          ]
+        },
+        {
+          "kind": "score",
+          "raw": 100,
+          "gain": 200,
+          "take": 4400,
+          "haul": 1700,
+          "chain": 2
+        }
+      ]
+    }
+  ],
+  "tail": [
+    {
+      "kind": "jobComplete"
+    },
+    {
+      "kind": "gameOver"
+    }
+  ],
+  "snapshot": {
+    "board": {
+      "rows": [
+        [
+          {
+            "color": "ruby",
+            "kind": "charged"
+          },
+          {
+            "kind": "masterKey"
+          },
+          {
+            "color": "amethyst",
+            "kind": "plain"
+          },
+          {
+            "color": "topaz",
+            "kind": "plain"
+          },
+          {
+            "color": "emerald",
+            "kind": "plain"
+          },
+          {
+            "color": "amethyst",
+            "kind": "plain"
+          },
+          {
+            "color": "amethyst",
+            "kind": "plain"
+          },
+          {
+            "color": "emerald",
+            "kind": "plain"
+          }
+        ],
+        [
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "sapphire",
+            "kind": "plain"
+          },
+          {
+            "color": "ruby",
+            "kind": "plain"
+          },
+          {
+            "color": "topaz",
+            "kind": "plain"
+          },
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          },
+          {
+            "color": "emerald",
+            "kind": "plain"
+          },
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          }
+        ],
+        [
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          },
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          },
+          {
+            "color": "ruby",
+            "kind": "plain"
+          },
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "emerald",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          }
+        ],
+        [
+          {
+            "color": "emerald",
+            "kind": "plain"
+          },
+          {
+            "color": "amethyst",
+            "kind": "plain"
+          },
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          },
+          {
+            "color": "ruby",
+            "kind": "plain"
+          },
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          }
+        ],
+        [
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "amethyst",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          },
+          {
+            "color": "ruby",
+            "kind": "plain"
+          },
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          }
+        ],
+        [
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          },
+          {
+            "color": "topaz",
+            "kind": "plain"
+          },
+          {
+            "color": "sapphire",
+            "kind": "plain"
+          },
+          {
+            "color": "sapphire",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "ruby",
+            "kind": "plain"
+          },
+          {
+            "color": "emerald",
+            "kind": "plain"
+          },
+          {
+            "color": "emerald",
+            "kind": "plain"
+          }
+        ],
+        [
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "amethyst",
+            "kind": "plain"
+          },
+          {
+            "color": "aquamarine",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "amethyst",
+            "kind": "plain"
+          },
+          {
+            "color": "amethyst",
+            "kind": "plain"
+          },
+          {
+            "color": "topaz",
+            "kind": "plain"
+          },
+          {
+            "color": "ruby",
+            "kind": "plain"
+          }
+        ],
+        [
+          {
+            "color": "sapphire",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "ruby",
+            "kind": "plain"
+          },
+          {
+            "color": "amethyst",
+            "kind": "plain"
+          },
+          {
+            "color": "diamond",
+            "kind": "plain"
+          },
+          {
+            "color": "topaz",
+            "kind": "plain"
+          },
+          {
+            "color": "sapphire",
+            "kind": "plain"
+          }
+        ]
+      ]
+    },
+    "phase": "playing",
+    "seed": 7,
+    "job": 3,
+    "take": 4200,
+    "haul": 1500,
+    "haulTarget": 2000,
+    "stats": {
+      "moves": 12,
+      "take": 4200,
+      "jobsCompleted": 2,
+      "stonesTaken": 96,
+      "longestChain": 4,
+      "chargedMade": 2,
+      "keysMade": 1,
+      "timePlayedMs": 123456
+    }
+  }
+}

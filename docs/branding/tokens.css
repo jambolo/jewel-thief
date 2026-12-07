@@ -1,0 +1,131 @@
+/* Jewel Thief design tokens. Source of truth: tokens.json. */
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("fonts/BodoniModa[opsz,wght].ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("fonts/BodoniModa-Italic[opsz,wght].ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter[opsz,wght].ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Neutrals: the night */
+  --jt-ink: #0b0b0d;
+  --jt-onyx: #141418;
+  --jt-graphite: #23232a;
+  --jt-slate: #3a3a44;
+  --jt-smoke: #8a8a94;
+  --jt-platinum: #c9c6c0;
+  --jt-pearl: #ece8e1;
+
+  /* Gems: the only saturated color in the brand */
+  --jt-ruby: #d7263d;
+  --jt-sapphire: #2e5bff;
+  --jt-emerald: #12a86b;
+  --jt-topaz: #f2a900;
+  --jt-amethyst: #9b4dff;
+  --jt-aquamarine: #3ec6d6;
+  --jt-diamond: #e8eef4;
+
+  /* Gem glows (light spill on dark surfaces) */
+  --jt-glow-ruby: rgb(215 38 61 / 0.45);
+  --jt-glow-sapphire: rgb(46 91 255 / 0.45);
+  --jt-glow-emerald: rgb(18 168 107 / 0.45);
+  --jt-glow-topaz: rgb(242 169 0 / 0.4);
+  --jt-glow-amethyst: rgb(155 77 255 / 0.45);
+  --jt-glow-aquamarine: rgb(62 198 214 / 0.4);
+  --jt-glow-diamond: rgb(232 238 244 / 0.35);
+
+  /* Semantic */
+  --jt-bg: var(--jt-ink);
+  --jt-surface: var(--jt-onyx);
+  --jt-surface-raised: var(--jt-graphite);
+  --jt-border: var(--jt-graphite);
+  --jt-border-strong: var(--jt-slate);
+  --jt-text: var(--jt-pearl);
+  --jt-text-secondary: var(--jt-platinum);
+  --jt-text-muted: var(--jt-smoke);
+  --jt-focus: var(--jt-pearl);
+  --jt-danger: #e5484d; /* ruby, lifted for text contrast */
+  --jt-success: var(--jt-emerald);
+  --jt-warning: var(--jt-topaz);
+
+  /* Type */
+  --jt-font-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --jt-font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --jt-text-hero: clamp(3rem, 7vw, 5.5rem);
+  --jt-text-display: 3rem;
+  --jt-text-h1: 2.25rem;
+  --jt-text-h2: 1.75rem;
+  --jt-text-h3: 1.375rem;
+  --jt-text-body: 1rem;
+  --jt-text-small: 0.8125rem;
+  --jt-text-label: 0.75rem;
+
+  --jt-tracking-wordmark: 0.1em;
+  --jt-tracking-caps: 0.24em;
+  --jt-tracking-label: 0.16em;
+
+  /* Space (4px base) */
+  --jt-space-1: 4px;
+  --jt-space-2: 8px;
+  --jt-space-3: 12px;
+  --jt-space-4: 16px;
+  --jt-space-6: 24px;
+  --jt-space-8: 32px;
+  --jt-space-12: 48px;
+  --jt-space-16: 64px;
+
+  /* Shape: chamfered (emerald-cut) corners preferred to rounded */
+  --jt-chamfer: 10px;
+  --jt-radius: 2px;
+  --jt-hairline: 1px;
+
+  /* Motion: things slip, they never bounce */
+  --jt-ease-stealth: cubic-bezier(0.2, 0, 0, 1);
+  --jt-ease-reveal: cubic-bezier(0.4, 0, 0.2, 1);
+  --jt-dur-quick: 120ms;
+  --jt-dur-base: 240ms;
+  --jt-dur-slow: 480ms;
+
+  /* Depth */
+  --jt-shadow: 0 12px 40px rgb(0 0 0 / 0.6);
+  --jt-vignette: radial-gradient(ellipse at center, transparent 40%, rgb(0 0 0 / 0.7) 100%);
+}
+
+/* Emerald-cut panel clip */
+.jt-chamfer {
+  clip-path: polygon(
+    var(--jt-chamfer) 0,
+    calc(100% - var(--jt-chamfer)) 0,
+    100% var(--jt-chamfer),
+    100% calc(100% - var(--jt-chamfer)),
+    calc(100% - var(--jt-chamfer)) 100%,
+    var(--jt-chamfer) 100%,
+    0 calc(100% - var(--jt-chamfer)),
+    0 var(--jt-chamfer)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --jt-dur-quick: 0ms;
+    --jt-dur-base: 0ms;
+    --jt-dur-slow: 0ms;
+  }
+}

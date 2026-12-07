@@ -1,8 +1,11 @@
 [package]
 name = "jewel-thief"
-version = "0.0.1"
+version = "0.1.0"
 edition = "2024"
 description = "Tauri shell: owns the window and exposes the compute core to the web UI."
+
+[lib]
+name = "jewel_thief_lib"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

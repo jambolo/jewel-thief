@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jewel Thief — Brand Style Sheet</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--jt-bg); color: var(--jt-text);
+    font: 400 var(--jt-text-body)/1.6 var(--jt-font-ui);
+  }
+  main { max-width: 1120px; margin: 0 auto; padding: var(--jt-space-16) var(--jt-space-6); }
+  section { padding: var(--jt-space-16) 0; border-top: var(--jt-hairline) solid var(--jt-border); }
+  .label {
+    font: 500 var(--jt-text-label)/1 var(--jt-font-ui); letter-spacing: var(--jt-tracking-caps);
+    text-transform: uppercase; color: var(--jt-text-muted); margin: 0 0 var(--jt-space-8);
+  }
+  h2 { font: 500 var(--jt-text-h1)/1.15 var(--jt-font-display); font-variation-settings: "opsz" 40; margin: 0 0 var(--jt-space-6); }
+  p.lede { color: var(--jt-text-secondary); max-width: 60ch; }
+  .narr { font: italic 400 1.25rem/1.5 var(--jt-font-display); font-variation-settings: "opsz" 20; color: var(--jt-text); }
+
+  .hero { text-align: center; padding: var(--jt-space-16) 0; background: var(--jt-vignette), radial-gradient(ellipse at 50% 30%, #1a1a22 0%, var(--jt-ink) 60%); }
+  .hero img { width: min(560px, 90%); }
+  .hero .narr { color: var(--jt-text-muted); margin-top: var(--jt-space-8); }
+
+  .grid { display: grid; gap: var(--jt-space-6); }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .tile { background: var(--jt-surface); padding: var(--jt-space-8); display: grid; place-items: center; min-height: 220px; }
+  .tile.light { background: var(--jt-pearl); }
+  .tile img { max-width: 100%; max-height: 180px; }
+  .cap { font-size: var(--jt-text-small); color: var(--jt-text-muted); margin-top: var(--jt-space-3); }
+
+  .swatches { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--jt-space-4); }
+  .sw { background: var(--jt-surface); }
+  .sw div { height: 88px; }
+  .sw p { margin: 0; padding: var(--jt-space-3); font-size: var(--jt-text-small); }
+  .sw b { display: block; font-weight: 500; }
+  .sw code { color: var(--jt-text-muted); font-size: var(--jt-text-label); }
+
+  .gems { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--jt-space-4); text-align: center; }
+  .gems img { width: 100%; max-width: 96px; }
+
+  .type-row { display: grid; grid-template-columns: 200px 1fr; gap: var(--jt-space-6); align-items: baseline; padding: var(--jt-space-4) 0; border-bottom: var(--jt-hairline) solid var(--jt-border); }
+  .type-row .meta { font-size: var(--jt-text-small); color: var(--jt-text-muted); }
+  .t-hero { font: 500 var(--jt-text-display)/1.05 var(--jt-font-display); font-variation-settings: "opsz" 96; }
+  .t-h2 { font: 500 var(--jt-text-h2)/1.2 var(--jt-font-display); font-variation-settings: "opsz" 40; }
+  .t-caps { font: 500 var(--jt-text-label)/1 var(--jt-font-display); letter-spacing: var(--jt-tracking-caps); text-transform: uppercase; font-variation-settings: "opsz" 11; }
+  .t-num { font: 500 2rem/1 var(--jt-font-ui); font-feature-settings: "tnum"; }
+
+  .quotes { display: grid; gap: var(--jt-space-6); grid-template-columns: repeat(2, 1fr); }
+  .quote { background: var(--jt-surface); padding: var(--jt-space-6) var(--jt-space-8); border-left: 2px solid var(--jt-graphite); }
+  .quote .label { margin-bottom: var(--jt-space-3); }
+
+  /* Game mock */
+  .screen { background: var(--jt-vignette), radial-gradient(ellipse at 30% 0%, #1c1c26 0%, var(--jt-ink) 70%); padding: var(--jt-space-8); display: grid; grid-template-columns: 260px 1fr; gap: var(--jt-space-8); align-items: start; }
+  .hud { display: grid; gap: var(--jt-space-6); }
+  .hud .job { font: 500 var(--jt-text-h3)/1.2 var(--jt-font-display); font-variation-settings: "opsz" 28; }
+  .hud .stat .label { margin: 0 0 var(--jt-space-2); }
+  .haul { height: 6px; background: var(--jt-graphite); }
+  .haul span { display: block; height: 100%; width: 64%; background: linear-gradient(90deg, var(--jt-platinum), var(--jt-pearl)); box-shadow: 0 0 12px var(--jt-glow-diamond); }
+  .btn {
+    font: 500 var(--jt-text-small)/1 var(--jt-font-ui); letter-spacing: var(--jt-tracking-label); text-transform: uppercase;
+    color: var(--jt-text); background: transparent; border: var(--jt-hairline) solid var(--jt-border-strong);
+    padding: var(--jt-space-3) var(--jt-space-6); cursor: pointer; transition: all var(--jt-dur-base) var(--jt-ease-stealth);
+  }
+  .btn:hover { border-color: var(--jt-pearl); background: var(--jt-onyx); }
+  .btn:focus-visible { outline: 2px solid var(--jt-focus); outline-offset: 3px; }
+  .btn.primary { background: var(--jt-pearl); color: var(--jt-ink); border-color: var(--jt-pearl); }
+  .board-wrap { background: var(--jt-onyx); padding: var(--jt-space-4); border: var(--jt-hairline) solid var(--jt-graphite); }
+  .board { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; aspect-ratio: 1; max-width: 560px; }
+  .board img { width: 100%; padding: 8%; transition: filter var(--jt-dur-base) var(--jt-ease-stealth); }
+  .board img:hover, .board img.sel { filter: drop-shadow(0 0 10px var(--g)); }
+  .board .cell { background: rgb(255 255 255 / 0.02); display: grid; place-items: center; }
+  .board .cell.sel { outline: 1px solid var(--jt-pearl); }
+
+  .card img { width: 100%; max-width: 640px; box-shadow: var(--jt-shadow); }
+  @media (max-width: 760px) { .swatches, .quotes { grid-template-columns: repeat(2, 1fr); } .screen { grid-template-columns: 1fr; } .type-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="hero">
+  <img src="logo/lockup-pearl.svg" alt="Jewel Thief — Every fortune has a weak point">
+  <p class="narr">Sweet dreams. I'll let myself in.</p>
+</div>
+<main>
+
+<section>
+  <p class="label">01 — Essence</p>
+  <h2>Restraint is a luxury.</h2>
+  <p class="lede">A noir match-3 for adults. You are a faceless, nameless thief working through the homes of the very rich, one stone at a time. No weapons. No mess. Only a calling card on the pillow.</p>
+</section>
+
+<section>
+  <p class="label">02 — Logo</p>
+  <div class="grid g4">
+    <div><div class="tile"><img src="logo/monogram-pearl.svg" alt=""></div><p class="cap">Monogram, pearl on ink</p></div>
+    <div><div class="tile light"><img src="logo/monogram-ink.svg" alt=""></div><p class="cap">Monogram, ink on pearl</p></div>
+    <div><div class="tile"><img src="logo/app-icon.svg" alt=""></div><p class="cap">App icon</p></div>
+    <div><div class="tile"><img src="logo/wordmark-pearl.svg" alt=""></div><p class="cap">Wordmark</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">03 — Color</p>
+  <h2>The world is black. The stones are the light.</h2>
+  <div class="swatches" id="neutrals"></div>
+  <div style="height: var(--jt-space-6)"></div>
+  <div class="swatches" id="gemsw"></div>
+</section>
+
+<section>
+  <p class="label">04 — Gems</p>
+  <p class="lede">Every color has its own cut. The board can be read without color.</p>
+  <div class="gems" id="gems"></div>
+</section>
+
+<section>
+  <p class="label">05 — Typography</p>
+  <div class="type-row"><div class="meta">Bodoni Moda 500<br>Display · opsz 96</div><div class="t-hero">The Hargreave Estate</div></div>
+  <div class="type-row"><div class="meta">Bodoni Moda 500<br>Heading · opsz 40</div><div class="t-h2">Job 7 — A penthouse with a panic room</div></div>
+  <div class="type-row"><div class="meta">Bodoni Moda Italic 400<br>Narration</div><div class="narr">Nobody up here panics. They have people for that.</div></div>
+  <div class="type-row"><div class="meta">Bodoni Moda caps<br>Label · +0.24em</div><div class="t-caps">Every fortune has a weak point</div></div>
+  <div class="type-row"><div class="meta">Inter 400<br>UI body</div><div>Sound effects volume. Reduce motion. Show tip-offs after 10 seconds of inactivity.</div></div>
+  <div class="type-row"><div class="meta">Inter 500 · tnum<br>HUD numbers</div><div class="t-num">1,284,050</div></div>
+</section>
+
+<section>
+  <p class="label">06 — Voice</p>
+  <div class="quotes">
+    <div class="quote"><p class="label">Job intro</p><p class="narr">Job 3. The Hargreave estate. Twelve cameras, two dogs, and a wine cellar insured for more than the house.</p></div>
+    <div class="quote"><p class="label">Job complete</p><p class="narr">In. Out. A card on the pillow.</p></div>
+    <div class="quote"><p class="label">Big chain</p><p class="narr">Careless. Lovely.</p></div>
+    <div class="quote"><p class="label">No way in</p><p class="narr">The good thief knows when to leave.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">07 — In game</p>
+  <div class="screen">
+    <div class="hud">
+      <div><p class="label" style="margin-bottom: var(--jt-space-2)">Job 7</p><div class="job">The Varga Penthouse</div></div>
+      <div class="stat"><p class="label">Take</p><div class="t-num">1,284,050</div></div>
+      <div class="stat"><p class="label">Haul</p><div class="haul"><span></span></div></div>
+      <p class="narr" style="font-size:1rem;color:var(--jt-text-secondary)">A Basquiat over the minibar. Nobody looks at it. I will.</p>
+      <div style="display:flex; gap: var(--jt-space-3); flex-wrap: wrap">
+        <button class="btn">Tip-off</button><button class="btn">Pause</button>
+      </div>
+    </div>
+    <div class="board-wrap jt-chamfer"><div class="board" id="board"></div></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">08 — The calling card</p>
+  <div class="card"><img src="logo/calling-card.svg" alt="Calling card: With my compliments — and my thanks for your hospitality."></div>
+  <div style="margin-top: var(--jt-space-8); display:flex; gap: var(--jt-space-3)"><button class="btn primary">Take a job</button><button class="btn">Settings</button></div>
+</section>
+
+</main>
+<script>
+  const neutrals = [["Ink","#0B0B0D"],["Onyx","#141418"],["Graphite","#23232A"],["Slate","#3A3A44"],["Smoke","#8A8A94"],["Platinum","#C9C6C0"],["Pearl","#ECE8E1"]];
+  const gems = [["Ruby","#D7263D","heart"],["Sapphire","#2E5BFF","cushion"],["Emerald","#12A86B","emerald"],["Topaz","#F2A900","pear"],["Amethyst","#9B4DFF","marquise"],["Aquamarine","#3EC6D6","trillion"],["Diamond","#E8EEF4","round"]];
+  const sw = ([n, h, c]) => `<div class="sw"><div style="background:${h}${n==="Ink"?";outline:1px solid var(--jt-graphite);outline-offset:-1px":""}"></div><p><b>${n}</b><code>${h}${c ? " · " + c : ""}</code></p></div>`;
+  document.getElementById("neutrals").innerHTML = neutrals.map(sw).join("");
+  document.getElementById("gemsw").innerHTML = gems.map(sw).join("");
+  document.getElementById("gems").innerHTML = gems.map(([n,, c]) => `<div><img src="gems/${n.toLowerCase()}.svg" alt="${n}"><p class="cap">${n}<br>${c}</p></div>`).join("");
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const board = document.getElementById("board");
+  for (let i = 0; i < 64; i++) {
+    const [n, h] = gems[Math.floor(rnd() * 7)];
+    const sel = i === 27 ? " sel" : "";
+    board.insertAdjacentHTML("beforeend", `<div class="cell${sel}"><img class="${sel}" style="--g:${h}" src="gems/${n.toLowerCase()}.svg" alt="${n}"></div>`);
+  }
+</script>
+</body>
+</html>

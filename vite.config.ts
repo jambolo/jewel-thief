@@ -14,6 +14,7 @@ export default defineConfig({
     outDir: 'dist',
     target: 'esnext',
     emptyOutDir: true,
+    assetsInlineLimit: 0,
   },
   test: {
     environment: 'jsdom',
