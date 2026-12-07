@@ -224,27 +224,53 @@ img.jt-gem {
   cursor: default;
 }
 
-.jt-notice {
+.jt-screen {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--jt-space-6);
+  max-width: 40rem;
+  padding: var(--jt-space-8);
   text-align: center;
 }
 
-.jt-notice-title {
+.jt-heading {
+  margin: 0;
   font-family: var(--jt-font-display);
   font-weight: 500;
-  font-size: var(--jt-text-display);
+  font-size: var(--jt-text-h1);
   color: var(--jt-text);
-  margin: 0;
 }
 
-.jt-notice-take {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--jt-space-1);
+.jt-narration {
   margin: 0;
+  font-family: var(--jt-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: max(18px, var(--jt-text-h3));
+  line-height: 1.4;
+  color: var(--jt-text);
+}
+
+.jt-label {
+  font-family: var(--jt-font-ui);
+  font-size: var(--jt-text-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--jt-tracking-label);
+  color: var(--jt-text-muted);
+}
+
+.jt-number {
+  font-family: var(--jt-font-ui);
+  font-feature-settings: 'tnum';
+  color: var(--jt-text);
+}
+
+.jt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--jt-space-3);
 }

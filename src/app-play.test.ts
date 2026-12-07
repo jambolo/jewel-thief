@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { launch, requestSwap, settled, shutdown } from './app';
+import { toBoard } from './test-support/flow';
 import { fixtureFor, installIpc, resetIpc, type IpcCall } from './test-support/ipc';
 
 let root: HTMLElement;
@@ -66,6 +67,7 @@ describe('input through the controller', () => {
   it('click-click swaps adjacent stones', async () => {
     const calls = installIpc();
     await launch(root);
+    await toBoard(root);
     click(2, 3);
     click(3, 3);
     await settled();
@@ -77,6 +79,7 @@ describe('input through the controller', () => {
   it('drag swaps with the neighbor', async () => {
     const calls = installIpc();
     await launch(root);
+    await toBoard(root);
     stone(2, 3).dispatchEvent(ptr('pointerdown', 100, 100));
     board().dispatchEvent(ptr('pointermove', 120, 102));
     await settled();
@@ -88,6 +91,7 @@ describe('input through the controller', () => {
   it('keyboard Enter then ArrowRight swaps', async () => {
     const calls = installIpc();
     await launch(root);
+    await toBoard(root);
     board().focus();
     key('Enter');
     key('ArrowRight');
@@ -106,6 +110,7 @@ describe('input through the controller', () => {
         }),
     });
     await launch(root);
+    await toBoard(root);
     click(2, 3);
     click(3, 3);
     click(5, 5);
@@ -121,6 +126,7 @@ describe('input through the controller', () => {
   it('Escape cancels the selection', async () => {
     const calls = installIpc();
     await launch(root);
+    await toBoard(root);
     click(2, 3);
     key('Escape');
     click(3, 3);
@@ -137,6 +143,7 @@ describe('idle tip-off', () => {
     vi.useFakeTimers();
     const calls = installIpc({ get_settings: () => ({ motion: 'reduced', idleTipOff: 'on' }) });
     await launch(root);
+    await toBoard(root);
     await vi.advanceTimersByTimeAsync(15999);
     expect(calls.filter((c) => c.cmd === 'idle_hint')).toHaveLength(0);
     await vi.advanceTimersByTimeAsync(1);
@@ -151,6 +158,7 @@ describe('idle tip-off', () => {
     vi.useFakeTimers();
     const calls = installIpc();
     await launch(root);
+    await toBoard(root);
     await vi.advanceTimersByTimeAsync(20000);
     expect(calls.filter((c) => c.cmd === 'idle_hint')).toHaveLength(0);
   });
@@ -161,6 +169,7 @@ describe('play clock', () => {
     vi.useFakeTimers();
     const calls = installIpc();
     await launch(root);
+    await toBoard(root);
     await vi.advanceTimersByTimeAsync(30000);
     const p = playTimes(calls);
     expect(p.some((c) => (c.args as { seconds: number }).seconds === 30)).toBe(true);
@@ -171,6 +180,7 @@ describe('play clock', () => {
     vi.useFakeTimers();
     const calls = installIpc();
     await launch(root);
+    await toBoard(root);
     await vi.advanceTimersByTimeAsync(2000);
     hide();
     await vi.advanceTimersByTimeAsync(0);
@@ -187,11 +197,15 @@ describe('play clock', () => {
     vi.useFakeTimers();
     const calls = installIpc();
     await launch(root);
+    await toBoard(root);
     await vi.advanceTimersByTimeAsync(4500);
     await requestSwap({ col: 2, row: 3 }, { col: 3, row: 3 });
     const p = playTimes(calls);
     expect(p[p.length - 1].args).toEqual({ seconds: 4 });
     expect(root.textContent).toContain('No way in');
+    expect(root.querySelector('[data-screen="noWayIn"]')).not.toBeNull();
+    const cmds = calls.map((c) => c.cmd);
+    expect(cmds.lastIndexOf('record_play_time')).toBeLessThan(cmds.lastIndexOf('snapshot'));
     collect(calls);
   });
 

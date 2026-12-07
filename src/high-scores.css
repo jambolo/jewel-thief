@@ -1,0 +1,27 @@
+.jt-high-scores .jt-scores {
+  border-collapse: collapse;
+}
+
+.jt-high-scores .jt-scores th {
+  font-family: var(--jt-font-ui);
+  text-transform: uppercase;
+  letter-spacing: var(--jt-tracking-label);
+  font-size: var(--jt-text-label);
+  color: var(--jt-text-muted);
+  font-weight: normal;
+  text-align: left;
+  padding: var(--jt-space-2) var(--jt-space-4);
+}
+
+.jt-high-scores .jt-scores td {
+  padding: var(--jt-space-2) var(--jt-space-4);
+}
+
+.jt-high-scores .jt-scores td.jt-number {
+  text-align: right;
+}
+
+.jt-high-scores .jt-scores .jt-highlight {
+  background: var(--jt-graphite);
+  color: var(--jt-pearl);
+}
