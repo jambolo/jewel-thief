@@ -5,7 +5,7 @@
 - artifacts-dir: docs
 - project-plan: docs/PLAN.md
 - develop-branch: develop
-- current-milestone: 4
+- current-milestone: 5
 - plan-revision: 2 (2026-12-06, before any milestone started)
 - dod-file: docs/PLAN.md — pass this path to every `dod-run.sh --file` (not `docs/jewel-thief-project-plan.md`)
 - open-rule-questions: Q1–Q20, all unresolved; interim choices in docs/PLAN.md "Open rule questions". Resolve only between milestones; a change after Milestone 2 merges reopens the core rules, tests and the pinned `--tuning` DoD line.
@@ -16,7 +16,7 @@
 | 1 | Core board engine | done | milestone/1-core-board | 6706efc | archive/jewel-thief-m1; rev 2: phase and seed in state; one `clear` per match group |
 | 2 | Specials, scoring and jobs | done | milestone/2-specials-scoring | 2429937 | archive/jewel-thief-m2; rev 2: per-match-group scoring; interim rule choices; `jobComplete` phase; DoD adds `--tuning` |
 | 3 | Shell protocol and persistence | done | milestone/3-shell-protocol | a5314a1 | archive/jewel-thief-m3; rev 2: `protocol/fixtures/`; game-over lifecycle and `highScoreRank`; `.prettierignore`; DoD adds format, fixtures, case-insensitive greet check |
-| 4 | Playable board UI | pending | | | rev 2: idle tip-off 16 s; resume in any phase; tests mocked from fixtures |
+| 4 | Playable board UI | done | milestone/4-board-ui | af9364d | archive/jewel-thief-m4; reduced motion not play-tested (user chose to proceed); rev 2: idle tip-off 16 s; resume in any phase; tests mocked from fixtures |
 | 5 | Screens, narration and records | pending | | | rev 2: DoD adds narration-files check; high-score highlight by `highScoreRank` |
 
 ## Events
@@ -39,3 +39,9 @@
 3 | phase 2 done | decomposer: 63323 tokens, 13 tool uses, 191.7 s (4 steps, commit 4319d8d); supervisor: 43787 tokens, 17 tool uses, 297.9 s (4/4 steps merged, no retries, phase DoD 14/14 automated) + 28269 tokens, 3 tool uses, 20.7 s (recorded the manual confirmation, closed the phase)
 3 | evaluated | milestone DoD PASS 9/9 (run at ee25bbe; only the milestone ledger changed after); milestone ledger current-phase done
 3 | merged | squash a5314a1 on develop; branch deleted; tag archive/jewel-thief-m3
+4 | planned | planner: 98459 tokens, 33 tool uses, 421.2 s; 2 phases, commit 5cf24ea. Planner notes: spawn step field is `colors` in the code (PLAN.md Architecture says `stones`); `.prettierignore` gains `src/assets/` (outside the milestone's listed scope) so copied brand files stay byte-identical
+4 | phase 1 done | decomposer: 108791 tokens, 28 tool uses, 439.2 s (8 steps, commit a0caf76); supervisor: 43487 tokens, 23 tool uses, 196.2 s (8/8 steps merged, no retries, phase DoD 16/16)
+4 | escalated | phase 2 supervisor returned needs-human for the manual item `play the board`; user answered 2026-12-06: "Everything works, except that i wasn't able to check reduced motion. Let's continue anyway."
+4 | phase 2 done | decomposer: 112714 tokens, 19 tool uses, 432.7 s (6 steps, commit e923e83); supervisor: 40500 tokens, 19 tool uses, 197.1 s (6/6 steps merged, no retries, phase DoD 12/12 automated) + 27588 tokens, 3 tool uses, 11.7 s (recorded the manual answer, closed the phase)
+4 | evaluated | milestone DoD PASS 7/7 + 1 manual (run at c574d96; only the milestone ledger changed after). Manual `play the board`: confirmed by the user except "reduced motion removes travel animation", unverified and accepted by the user's decision; still owed at the project DoD manual item `brand and motion`
+4 | merged | squash af9364d on develop; branch deleted; tag archive/jewel-thief-m4

@@ -1,2 +1,7 @@
-// Placeholder UI entry point; the game UI arrives in Milestone 4.
-export {};
+import './assets/tokens.css';
+import { launch } from './app';
+
+const root = document.getElementById('app');
+if (root) {
+  void launch(root);
+}
